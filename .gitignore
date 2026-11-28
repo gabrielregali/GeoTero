@@ -1,0 +1,24 @@
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Archivos temporales del editor
+.vscode/
+
+# Configuración y secretos
+.streamlit/secrets.toml
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Datos originales e históricos anuales
+/data/raw/
+/data/processed/*
+
+# Conservar el histórico consolidado
+!/data/processed/terremotos_completo.csv
