@@ -51,7 +51,7 @@ def mostrar_evolucion_anual(dataframe: pd.DataFrame) -> None:
     st.subheader("Evolución histórica")
 
     vista = st.radio(
-        "Agrupar terremotos:",
+        "Agrupar por:",
         options=["Por año", "Por década"],
         horizontal=True
     )

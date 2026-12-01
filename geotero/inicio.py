@@ -1,0 +1,77 @@
+
+"""Página de inicio de GeoTero."""
+
+from pathlib import Path
+
+import streamlit as st
+
+from geotero.navegacion import (
+    pagina_terremotos,
+    pagina_volcanes
+)
+
+
+RUTA_TERO = (
+    Path(__file__).resolve().parent.parent
+    / "assets"
+    / "tero_geotero.png"
+)
+
+
+def mostrar_inicio() -> None:
+    """Muestra la presentación general de GeoTero."""
+
+    columna1, columna2 = st.columns([1, 5])
+
+    with columna1:
+        st.image(RUTA_TERO, width=130)
+
+    with columna2:
+        st.title("GeoTero")
+        st.subheader(
+            "El mundo está en movimiento. Nosotros lo observamos."
+        )
+
+    st.write(
+        "GeoTero permite explorar y analizar información "
+        "histórica sobre fenómenos naturales de todo el mundo."
+    )
+
+    st.divider()
+
+    st.subheader("Fenómenos naturales")
+
+    columna1, columna2 = st.columns(2)
+
+    with columna1:
+        with st.container(border=True):
+            st.subheader("Terremotos")
+            st.page_link(
+                pagina_terremotos,
+                label="Explorar módulo",
+                use_container_width=True
+            )
+            st.write(
+                "Exploración de eventos sísmicos registrados "
+                "por el Servicio Geológico de Estados Unidos (USGS)."
+            )
+
+    with columna2:
+        with st.container(border=True):
+            st.subheader("Volcanes")
+            st.page_link(
+                pagina_volcanes,
+                label="Explorar módulo",
+                use_container_width=True
+            )
+            st.write(
+                "Exploración de erupciones volcánicas registradas "
+                "por el Smithsonian Global Volcanism Program."
+            )
+
+    st.divider()
+
+    st.info(
+        "Próximamente: monitoreo de tsunamis e integración "
+        "de fenómenos naturales."
+    )
