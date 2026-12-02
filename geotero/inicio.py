@@ -7,7 +7,8 @@ import streamlit as st
 
 from geotero.navegacion import (
     pagina_terremotos,
-    pagina_volcanes
+    pagina_volcanes,
+    pagina_tsunamis
 )
 
 
@@ -29,7 +30,7 @@ def mostrar_inicio() -> None:
     with columna2:
         st.title("GeoTero")
         st.subheader(
-            "El mundo está en movimiento. Nosotros lo observamos."
+            "Siempre alerta. Siempre observando."
         )
 
     st.write(
@@ -41,7 +42,7 @@ def mostrar_inicio() -> None:
 
     st.subheader("Fenómenos naturales")
 
-    columna1, columna2 = st.columns(2)
+    columna1, columna2, columna3 = st.columns(3)
 
     with columna1:
         with st.container(border=True):
@@ -69,9 +70,16 @@ def mostrar_inicio() -> None:
                 "por el Smithsonian Global Volcanism Program."
             )
 
-    st.divider()
-
-    st.info(
-        "Próximamente: monitoreo de tsunamis e integración "
-        "de fenómenos naturales."
-    )
+    with columna3:
+        with st.container(border=True):
+            st.subheader("Tsunamis")
+            st.page_link(
+                pagina_tsunamis,
+                label="Explorar módulo",
+                use_container_width=True
+            )
+            st.write(
+                "Exploración de eventos históricos de tsunamis "
+                "registrados por la Administración Nacional "
+                "Oceánica y Atmosférica de Estados Unidos (NOAA)."
+            )

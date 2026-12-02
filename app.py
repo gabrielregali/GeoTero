@@ -14,7 +14,8 @@ st.set_page_config(
 from geotero.inicio import mostrar_inicio
 from geotero.navegacion import (
     pagina_terremotos,
-    pagina_volcanes
+    pagina_volcanes,
+    pagina_tsunamis
 )
 
 
@@ -29,11 +30,11 @@ paginas = {
     "GeoTero": [
         pagina_inicio,
         pagina_terremotos,
-        pagina_volcanes
+        pagina_volcanes,
+        pagina_tsunamis
     ]
 }
 
 navegacion = st.navigation(paginas)
 
 navegacion.run()
-
