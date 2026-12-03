@@ -23,3 +23,4 @@ Thumbs.db
 # Conservar el histórico consolidado
 !/data/processed/terremotos_completo.csv
 !/data/processed/volcanes_1950.csv
+!/data/processed/tsunamis_1950.csv
