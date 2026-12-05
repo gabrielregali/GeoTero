@@ -15,6 +15,8 @@ GeoTero reúne cuatro módulos de exploración:
 - Tsunamis.
 - Integración de terremotos y tsunamis.
 
+**Aplicación web:** [GeoTero en Streamlit Cloud](https://geotero.streamlit.app/)
+
 ### Inicio
 
 ![Página de inicio de GeoTero](docs/capturas/inicio.png)
