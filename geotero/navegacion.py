@@ -6,6 +6,7 @@ import streamlit as st
 from geotero.pagina_terremotos import mostrar_pagina_terremotos
 from geotero.pagina_volcanes import mostrar_pagina_volcanes
 from geotero.pagina_tsunamis import mostrar_pagina_tsunamis
+from geotero.pagina_integracion import mostrar_pagina_integracion
 
 
 pagina_terremotos = st.Page(
@@ -24,4 +25,10 @@ pagina_tsunamis = st.Page(
     mostrar_pagina_tsunamis,
     title="Tsunamis",
     icon="🌊"
+)
+
+pagina_integracion = st.Page(
+    mostrar_pagina_integracion,
+    title="Integración",
+    icon="🌐"
 )

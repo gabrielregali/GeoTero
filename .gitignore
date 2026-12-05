@@ -24,3 +24,5 @@ Thumbs.db
 !/data/processed/terremotos_completo.csv
 !/data/processed/volcanes_1950.csv
 !/data/processed/tsunamis_1950.csv
+!/data/processed/tsunamis_completo_1950.csv
+!/data/processed/relaciones_terremotos_tsunamis.csv

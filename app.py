@@ -15,7 +15,8 @@ from geotero.inicio import mostrar_inicio
 from geotero.navegacion import (
     pagina_terremotos,
     pagina_volcanes,
-    pagina_tsunamis
+    pagina_tsunamis,
+    pagina_integracion
 )
 
 
@@ -31,7 +32,8 @@ paginas = {
         pagina_inicio,
         pagina_terremotos,
         pagina_volcanes,
-        pagina_tsunamis
+        pagina_tsunamis,
+        pagina_integracion
     ]
 }
 

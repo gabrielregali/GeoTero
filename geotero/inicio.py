@@ -8,7 +8,8 @@ import streamlit as st
 from geotero.navegacion import (
     pagina_terremotos,
     pagina_volcanes,
-    pagina_tsunamis
+    pagina_tsunamis,
+    pagina_integracion
 )
 
 
@@ -29,9 +30,7 @@ def mostrar_inicio() -> None:
 
     with columna2:
         st.title("GeoTero")
-        st.subheader(
-            "Siempre alerta. Siempre observando."
-        )
+        st.subheader("Siempre alerta. Siempre observando.")
 
     st.write(
         "GeoTero permite explorar y analizar información "
@@ -83,3 +82,20 @@ def mostrar_inicio() -> None:
                 "registrados por la Administración Nacional "
                 "Oceánica y Atmosférica de Estados Unidos (NOAA)."
             )
+
+    st.divider()
+
+    st.subheader("Integración de fenómenos")
+
+    with st.container(border=True):
+        st.subheader("Terremotos y tsunamis")
+        st.page_link(
+            pagina_integracion,
+            label="Explorar integración",
+            use_container_width=True
+        )
+        st.write(
+            "Análisis de correspondencias entre terremotos "
+            "registrados por USGS y tsunamis registrados por NOAA, "
+            "mediante criterios temporales y geográficos."
+        )
