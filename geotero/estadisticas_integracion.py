@@ -10,7 +10,6 @@ def mostrar_distribucion_magnitudes(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra estadísticas y distribución de magnitudes USGS."""
-
     datos_magnitudes = dataframe.dropna(
         subset=["magnitud_usgs"]
     )
@@ -58,7 +57,6 @@ def mostrar_distribucion_distancias(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra la distribución de distancias entre NOAA y USGS."""
-
     datos_distancias = dataframe.dropna(
         subset=["distancia_km"]
     )
@@ -101,7 +99,6 @@ def mostrar_cantidad_candidatos(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra la cantidad de candidatos USGS por relación."""
-
     datos_candidatos = dataframe.dropna(
         subset=["cantidad_candidatos"]
     )
@@ -147,7 +144,6 @@ def mostrar_estadisticas_integracion(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra los análisis estadísticos de la integración."""
-
     if dataframe.empty:
         st.warning(
             "No hay relaciones que coincidan con los filtros."

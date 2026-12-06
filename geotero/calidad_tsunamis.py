@@ -13,7 +13,6 @@ def mostrar_calidad_tsunamis(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra los resultados del análisis de calidad de tsunamis."""
-
     st.subheader("Evaluación de calidad de los registros")
 
     if dataframe.empty:

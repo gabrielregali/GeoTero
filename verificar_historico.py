@@ -21,7 +21,6 @@ ANIO_FIN = 2026
 
 def cargar_archivos_historicos() -> tuple[pd.DataFrame, list[int]]:
     """Carga los CSV anuales y devuelve los datos consolidados."""
-
     dataframes = []
     anios_faltantes = []
 
@@ -54,7 +53,6 @@ def cargar_archivos_historicos() -> tuple[pd.DataFrame, list[int]]:
 def verificar_base(dataframe: pd.DataFrame,
                    anios_faltantes: list[int]) -> None:
     """Realiza los controles básicos de integridad."""
-
     print("\n" + "=" * 55)
     print("GEOTERO - CONTROL DE CALIDAD DE DATOS")
     print("=" * 55)
@@ -153,7 +151,6 @@ def verificar_base(dataframe: pd.DataFrame,
 
 def main() -> None:
     """Ejecuta la verificación de la base histórica."""
-
     print("Leyendo archivos históricos de GeoTero...")
 
     dataframe, anios_faltantes = cargar_archivos_historicos()

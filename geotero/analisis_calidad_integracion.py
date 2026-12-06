@@ -8,7 +8,6 @@ def analizar_calidad_integracion(
     dataframe: pd.DataFrame
 ) -> pd.DataFrame:
     """Detecta inconsistencias y casos que requieren revisión."""
-
     observaciones = {
         "Identificadores de tsunami faltantes": (
             dataframe["tsunami_id"].isna()

@@ -40,7 +40,6 @@ def calcular_punto_medio(
     longitud_2: float
 ) -> tuple:
     """Calcula el punto medio geográfico entre dos coordenadas."""
-
     latitud_1 = math.radians(latitud_1)
     longitud_1 = math.radians(longitud_1)
     latitud_2 = math.radians(latitud_2)
@@ -67,6 +66,7 @@ def calcular_punto_medio(
         math.degrees(longitud_media)
     )
 
+
 def calcular_distancia_geografica(
     latitud_1: float,
     longitud_1: float,
@@ -74,7 +74,6 @@ def calcular_distancia_geografica(
     longitud_2: float
 ) -> float:
     """Calcula la distancia entre dos coordenadas geográficas en km."""
-
     radio_tierra = 6371.0
 
     latitud_1 = math.radians(latitud_1)
@@ -107,7 +106,6 @@ def calcular_circulo_geografico(
     cantidad_puntos: int = 48
 ) -> tuple:
     """Genera las coordenadas de un círculo geográfico."""
-
     radio_tierra = 6371.0
     distancia_angular = radio_km / radio_tierra
 
@@ -151,7 +149,6 @@ def mostrar_mapa_integracion(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra terremotos USGS y tsunamis NOAA relacionados."""
-
     if dataframe.empty:
         st.warning("No hay relaciones para mostrar en el mapa.")
         return
@@ -421,7 +418,6 @@ def mostrar_mapa_integracion(
         )
     )
 
-
     figura.update_layout(
         height=700,
         margin={
@@ -445,7 +441,6 @@ def mostrar_mapa_integracion(
             "showland": True
         }
     )
-
 
     st.plotly_chart(
         figura,

@@ -1,15 +1,15 @@
 
 """Funciones para analizar estadísticamente las erupciones volcánicas."""
 
+import plotly.express as px
 import pandas as pd
 import streamlit as st
-import plotly.express as px
+
 
 def mostrar_distribucion_vei(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra la cantidad de erupciones según su índice VEI."""
-
     datos_vei = dataframe.dropna(subset=["vei"])
 
     if datos_vei.empty:
@@ -34,12 +34,10 @@ def mostrar_distribucion_vei(
     )
 
 
-
 def mostrar_volcanes_mas_activos(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra los volcanes con mayor cantidad de erupciones."""
-
     if dataframe.empty:
         st.info("No hay datos disponibles para mostrar.")
         return

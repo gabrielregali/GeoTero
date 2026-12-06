@@ -7,7 +7,6 @@ import streamlit as st
 
 def mostrar_indicadores(dataframe: pd.DataFrame) -> None:
     """Muestra los principales indicadores de los terremotos filtrados."""
-
     if dataframe.empty:
         st.warning("No hay terremotos que coincidan con los filtros.")
         return
@@ -40,12 +39,12 @@ def mostrar_indicadores(dataframe: pd.DataFrame) -> None:
     )
 
 
-
 def mostrar_evolucion_anual(dataframe: pd.DataFrame) -> None:
     """Muestra la evolución histórica anual o por década."""
-
     if dataframe.empty:
-        st.info("No hay datos disponibles para mostrar la evolución histórica.")
+        st.info(
+            "No hay datos disponibles para mostrar la evolución histórica."
+        )
         return
 
     st.subheader("Evolución histórica")
@@ -78,4 +77,3 @@ def mostrar_evolucion_anual(dataframe: pd.DataFrame) -> None:
         x_label=etiqueta_x,
         y_label="Cantidad de terremotos"
     )
-

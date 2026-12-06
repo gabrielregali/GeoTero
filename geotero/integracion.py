@@ -25,7 +25,6 @@ def cargar_integracion() -> pd.DataFrame:
         FileNotFoundError: Si no se encuentra el catálogo integrado.
         RuntimeError: Si ocurre un error durante la lectura.
     """
-
     try:
         dataframe = pd.read_csv(RUTA_HISTORICO)
 

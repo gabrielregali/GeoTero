@@ -25,7 +25,6 @@ def aplicar_filtros_tsunamis(
     dataframe: pd.DataFrame
 ) -> pd.DataFrame:
     """Permite seleccionar período, país, causa y altura de ola."""
-
     st.sidebar.header("Filtros")
 
     # Selección del período histórico.

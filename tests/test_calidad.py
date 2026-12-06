@@ -133,7 +133,6 @@ class TestAnalizarCalidad(unittest.TestCase):
             resultado.loc[0, "Ubicaciones faltantes"]
         )
 
-
     def test_fecha_faltante(self) -> None:
         """Detecta fechas faltantes."""
 
@@ -200,4 +199,3 @@ class TestAnalizarCalidad(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

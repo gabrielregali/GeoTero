@@ -9,7 +9,6 @@ def aplicar_filtros_volcanes(
     dataframe: pd.DataFrame
 ) -> pd.DataFrame:
     """Permite seleccionar período, VEI y volcanes."""
-
     st.sidebar.header("Filtros")
 
     anio_minimo = int(dataframe["start_year"].min())
@@ -79,4 +78,3 @@ def aplicar_filtros_volcanes(
     )
 
     return dataframe_filtrado
-

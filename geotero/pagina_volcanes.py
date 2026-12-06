@@ -1,7 +1,5 @@
 
-"""
-Página de GeoTero dedicada al monitoreo de erupciones volcánicas.
-"""
+"""Página de GeoTero dedicada al monitoreo de volcanes."""
 
 import streamlit as st
 
@@ -25,7 +23,6 @@ def mostrar_seccion_volcanes(
     dataframe
 ) -> None:
     """Muestra la sección volcánica seleccionada."""
-
     if seccion == "Resumen":
         st.header("Resumen de erupciones volcánicas")
         st.caption(
@@ -70,7 +67,6 @@ def mostrar_seccion_volcanes(
 
 def mostrar_pagina_volcanes() -> None:
     """Muestra la página completa de erupciones volcánicas."""
-
     st.title("🌋 Erupciones volcánicas")
 
     try:
@@ -97,4 +93,3 @@ def mostrar_pagina_volcanes() -> None:
     st.divider()
 
     mostrar_seccion_volcanes(seccion, dataframe_filtrado)
-

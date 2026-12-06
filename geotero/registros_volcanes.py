@@ -9,7 +9,6 @@ def mostrar_registros_volcanes(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra, ordena y permite descargar registros de erupciones."""
-
     st.subheader("Explorador de erupciones volcánicas")
 
     if dataframe.empty:

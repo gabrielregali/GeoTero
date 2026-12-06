@@ -20,7 +20,6 @@ ANIO_FIN = 2026
 
 def consolidar_historico() -> None:
     """Combina los archivos anuales y guarda el histórico completo."""
-
     dataframes = []
 
     for anio in range(ANIO_INICIO, ANIO_FIN + 1):
@@ -82,7 +81,6 @@ def consolidar_historico() -> None:
 
 def main() -> None:
     """Ejecuta la consolidación histórica."""
-
     print("GEOTERO - CONSOLIDACIÓN HISTÓRICA DE TERREMOTOS\n")
 
     consolidar_historico()

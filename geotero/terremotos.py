@@ -61,7 +61,6 @@ def consultar_terremotos(
         RuntimeError: Si falla la consulta o la respuesta del servicio.
         ValueError: Si la respuesta no tiene la estructura esperada.
     """
-
     limite = 20000
     offset = 1
     eventos_totales = []
@@ -143,7 +142,6 @@ def consultar_terremotos(
     return {"features": eventos_totales}
 
 
-
 def convertir_a_dataframe(
     datos: dict[str, Any]
 ) -> pd.DataFrame:
@@ -162,7 +160,6 @@ def convertir_a_dataframe(
     Raises:
         ValueError: Si los datos recibidos tienen un formato incorrecto.
     """
-
     if not isinstance(datos, dict):
         raise ValueError(
             "Los datos recibidos no tienen el formato esperado."
@@ -300,7 +297,6 @@ def convertir_a_dataframe(
     return dataframe
 
 
-
 def guardar_datos_originales(
     datos: dict[str, Any],
     ruta_archivo: Path
@@ -316,7 +312,6 @@ def guardar_datos_originales(
         ValueError: Si los datos no tienen formato de diccionario.
         RuntimeError: Si no se pueden guardar los datos.
     """
-
     if not isinstance(datos, dict):
         raise ValueError(
             "Los datos originales deben tener formato de diccionario."
@@ -347,7 +342,6 @@ def guardar_datos_originales(
         ) from error
 
 
-
 def guardar_dataframe(
     dataframe: pd.DataFrame,
     ruta_archivo: Path
@@ -363,7 +357,6 @@ def guardar_dataframe(
         TypeError: Si los datos no son un DataFrame.
         RuntimeError: Si no se puede guardar el archivo.
     """
-
     if not isinstance(dataframe, pd.DataFrame):
         raise TypeError(
             "Los datos que se desean guardar deben ser un DataFrame."
@@ -405,7 +398,6 @@ def cargar_datos_originales(
         ValueError: Si el archivo contiene JSON inválido.
         OSError: Si ocurre un problema al leerlo.
     """
-
     try:
         with open(
             ruta_archivo,
@@ -453,7 +445,6 @@ def procesar_anio(anio: int) -> None:
         ValueError: Si el año no es válido.
         RuntimeError: Si no se puede completar el procesamiento.
     """
-
     ahora = datetime.now(timezone.utc)
 
     if not isinstance(anio, int) or isinstance(anio, bool):
@@ -528,7 +519,6 @@ def descargar_historico(
         ValueError: Si los años indicados no son válidos.
         RuntimeError: Si falla el procesamiento de algún año.
     """
-
     anio_actual = datetime.now(timezone.utc).year
 
     if anio_fin is None:

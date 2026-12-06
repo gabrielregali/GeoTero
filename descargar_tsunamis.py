@@ -57,6 +57,7 @@ RUTA_CSV_FILTRADO = (
     / "tsunamis_1950.csv"
 )
 
+
 def consultar_tsunamis() -> list:
     """
     Consulta los eventos de tsunamis desde 1950 en NOAA.
@@ -67,7 +68,6 @@ def consultar_tsunamis() -> list:
     Raises:
         RuntimeError: Si ocurre un problema durante la consulta.
     """
-
     print("Consultando eventos de tsunamis en NOAA...")
 
     registros = []
@@ -133,9 +133,9 @@ def consultar_tsunamis() -> list:
 
     return registros
 
+
 def guardar_datos_originales(registros: list) -> None:
     """Guarda los registros originales recibidos de NOAA."""
-
     datos = {
         "totalItems": len(registros),
         "items": registros
@@ -157,6 +157,7 @@ def guardar_datos_originales(registros: list) -> None:
             f"No se pudieron guardar los datos originales: {error}"
         ) from error
 
+
 def convertir_a_dataframe(registros: list) -> pd.DataFrame:
     """
     Convierte los registros de NOAA en un DataFrame.
@@ -164,7 +165,6 @@ def convertir_a_dataframe(registros: list) -> pd.DataFrame:
     Returns:
         DataFrame con las columnas seleccionadas.
     """
-
     dataframe = pd.DataFrame(
         registros,
         columns=COLUMNAS_TSUNAMIS
@@ -180,19 +180,18 @@ def filtrar_tsunamis(dataframe: pd.DataFrame) -> pd.DataFrame:
     Returns:
         DataFrame con eventos de validez 3 o 4.
     """
-
     dataframe_filtrado = dataframe[
         dataframe["eventValidity"].isin([3, 4])
     ].copy()
 
     return dataframe_filtrado
 
+
 def guardar_dataframes(
     dataframe: pd.DataFrame,
     dataframe_filtrado: pd.DataFrame
 ) -> None:
     """Guarda los históricos completos y filtrados de tsunamis."""
-
     try:
         RUTA_CSV_COMPLETO.parent.mkdir(
             parents=True,
@@ -215,6 +214,7 @@ def guardar_dataframes(
         raise RuntimeError(
             f"No se pudieron guardar los históricos de tsunamis: {error}"
         ) from error
+
 
 if __name__ == "__main__":
 

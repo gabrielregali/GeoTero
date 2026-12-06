@@ -25,7 +25,6 @@ def mostrar_registros_tsunamis(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra, ordena y permite descargar registros de tsunamis."""
-
     st.subheader("Explorador de tsunamis")
 
     if dataframe.empty:

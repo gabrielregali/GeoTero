@@ -9,7 +9,6 @@ def mostrar_indicadores_integracion(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra los principales indicadores de las relaciones."""
-
     if dataframe.empty:
         st.warning(
             "No hay relaciones que coincidan con los filtros."
@@ -61,7 +60,6 @@ def mostrar_evolucion_integracion(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra la evolución histórica de las relaciones."""
-
     if dataframe.empty:
         st.info(
             "No hay datos disponibles para mostrar "

@@ -13,7 +13,6 @@ def mostrar_calidad_integracion(
     dataframe: pd.DataFrame
 ) -> None:
     """Analiza y muestra la calidad de las relaciones integradas."""
-
     st.subheader("Control de calidad de las relaciones")
 
     if dataframe.empty:

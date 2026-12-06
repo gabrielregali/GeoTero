@@ -27,7 +27,6 @@ def cargar_volcanes() -> pd.DataFrame:
         FileNotFoundError: Si el histórico no existe.
         RuntimeError: Si ocurre un problema al leer el archivo.
     """
-
     try:
         dataframe = pd.read_csv(RUTA_HISTORICO)
 

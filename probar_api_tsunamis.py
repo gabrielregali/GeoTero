@@ -12,7 +12,6 @@ URL_API = (
 
 def probar_api() -> None:
     """Consulta eventos de tsunamis desde 1950."""
-
     parametros = {
         "minYear": 1950,
         "page": 1

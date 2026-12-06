@@ -21,12 +21,12 @@ from geotero.calidad_integracion import (
     mostrar_calidad_integracion
 )
 
+
 def mostrar_seccion_integracion(
     seccion: str,
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra la sección seleccionada del módulo de integración."""
-
     if seccion == "Resumen":
         st.header("Resumen de relaciones")
         st.caption(
@@ -71,7 +71,6 @@ def mostrar_seccion_integracion(
 
 def mostrar_pagina_integracion() -> None:
     """Carga los datos y muestra la página de integración."""
-
     st.title("🌍 Integración de terremotos y tsunamis")
 
     try:

@@ -9,7 +9,6 @@ def mostrar_indicadores_volcanes(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra los principales indicadores de las erupciones."""
-
     if dataframe.empty:
         st.warning(
             "No hay erupciones que coincidan con los filtros."
@@ -51,7 +50,6 @@ def mostrar_evolucion_volcanes(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra la evolución histórica de las erupciones."""
-
     if dataframe.empty:
         st.info(
             "No hay datos disponibles para mostrar la evolución histórica."

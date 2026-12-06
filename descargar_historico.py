@@ -1,7 +1,5 @@
 
-"""
-Descarga histórica de terremotos para GeoTero.
-"""
+"""Descarga histórica de terremotos para GeoTero."""
 
 from geotero.terremotos import descargar_historico
 

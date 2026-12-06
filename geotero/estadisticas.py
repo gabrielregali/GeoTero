@@ -8,7 +8,6 @@ import pandas as pd
 
 def mostrar_estadisticas(dataframe: pd.DataFrame) -> None:
     """Muestra estadísticas descriptivas y distribuciones de terremotos."""
-
     if dataframe.empty:
         st.warning("No hay terremotos que coincidan con los filtros.")
         return

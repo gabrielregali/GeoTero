@@ -26,7 +26,6 @@ def mostrar_mapa_tsunamis(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra la distribución geográfica de los tsunamis."""
-
     if dataframe.empty:
         st.warning("No hay tsunamis para mostrar en el mapa.")
         return

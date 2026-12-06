@@ -27,7 +27,6 @@ COLUMNAS_ESPERADAS = [
 
 def verificar_historico() -> None:
     """Comprueba la estructura y cantidad de registros del histórico."""
-
     dataframe = cargar_volcanes()
 
     print("VERIFICACIÓN DEL HISTÓRICO DE VOLCANES")
@@ -113,6 +112,7 @@ def verificar_historico() -> None:
         "Fechas de finalización incompletas:",
         dataframe["end_year"].isna().sum()
     )
+
 
 if __name__ == "__main__":
     verificar_historico()

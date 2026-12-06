@@ -1,15 +1,7 @@
 
-"""
-GeoTero - Monitor de fenómenos naturales.
-"""
+"""GeoTero - Monitor de fenómenos naturales."""
 
 import streamlit as st
-
-st.set_page_config(
-    page_title="GeoTero",
-    page_icon="🌎",
-    layout="wide"
-)
 
 from geotero.inicio import mostrar_inicio
 from geotero.navegacion import (
@@ -19,6 +11,12 @@ from geotero.navegacion import (
     pagina_integracion
 )
 
+
+st.set_page_config(
+    page_title="GeoTero",
+    page_icon="🌎",
+    layout="wide"
+)
 
 pagina_inicio = st.Page(
     mostrar_inicio,

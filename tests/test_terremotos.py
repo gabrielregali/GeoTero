@@ -93,6 +93,7 @@ class TestConvertirDataframe(unittest.TestCase):
         with self.assertRaises(ValueError):
             convertir_a_dataframe(datos)
 
+
 class TestArchivosTerremotos(unittest.TestCase):
     """Pruebas de lectura y escritura de archivos sísmicos."""
 
@@ -149,6 +150,7 @@ class TestArchivosTerremotos(unittest.TestCase):
                 dataframe_recuperado.iloc[0]["magnitud"],
                 5.5
             )
+
 
 class TestValidacionesTerremotos(unittest.TestCase):
     """Pruebas de validación de datos y años."""

@@ -13,7 +13,6 @@ def mostrar_calidad_volcanes(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra los resultados del análisis de calidad volcánico."""
-
     st.subheader("Calidad de los datos")
 
     if dataframe.empty:

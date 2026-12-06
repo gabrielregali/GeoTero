@@ -8,7 +8,6 @@ import streamlit as st
 
 def mostrar_mapa_terremotos(dataframe: pd.DataFrame) -> None:
     """Muestra un mapa mundial con epicentros opcionales."""
-
     st.subheader("Distribución mundial de terremotos")
 
     mostrar_epicentros = st.toggle(

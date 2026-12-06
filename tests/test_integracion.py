@@ -190,7 +190,6 @@ class TestAnalizarCalidadIntegracion(unittest.TestCase):
             ]
         )
 
-
     def test_identificadores_tsunami_duplicados(self):
         """Detecta identificadores de tsunami repetidos."""
 

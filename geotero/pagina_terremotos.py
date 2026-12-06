@@ -1,7 +1,5 @@
 
-"""
-Página de GeoTero dedicada al monitoreo de terremotos.
-"""
+"""Página de GeoTero dedicada al monitoreo de terremotos."""
 
 from pathlib import Path
 
@@ -30,7 +28,6 @@ RUTA_DATOS = (
 @st.cache_data
 def cargar_terremotos() -> pd.DataFrame:
     """Carga la base histórica consolidada de terremotos."""
-
     dataframe = pd.read_csv(RUTA_DATOS)
 
     dataframe["fecha_hora"] = pd.to_datetime(
@@ -46,7 +43,6 @@ def mostrar_seccion(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra la sección seleccionada por el usuario."""
-
     if seccion == "Resumen":
         st.header("Resumen de terremotos")
         st.caption(
@@ -88,7 +84,6 @@ def mostrar_seccion(
 
 def mostrar_pagina_terremotos() -> None:
     """Muestra la página completa de terremotos."""
-
     st.title("🌍 Terremotos")
 
     if not RUTA_DATOS.exists():

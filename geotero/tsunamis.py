@@ -25,7 +25,6 @@ def cargar_tsunamis() -> pd.DataFrame:
         FileNotFoundError: Si no se encuentra el histórico.
         RuntimeError: Si ocurre un error durante la lectura.
     """
-
     try:
         dataframe = pd.read_csv(RUTA_HISTORICO)
 

@@ -8,7 +8,6 @@ def analizar_calidad_tsunamis(
     dataframe: pd.DataFrame
 ) -> pd.DataFrame:
     """Detecta inconsistencias en los registros de tsunamis."""
-
     observaciones = {
         "Identificadores faltantes": (
             dataframe["id"].isna()

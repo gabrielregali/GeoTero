@@ -9,7 +9,6 @@ def mostrar_indicadores_tsunamis(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra los principales indicadores de los tsunamis."""
-
     if dataframe.empty:
         st.warning(
             "No hay tsunamis que coincidan con los filtros."
@@ -56,7 +55,6 @@ def mostrar_evolucion_tsunamis(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra la evolución histórica de los tsunamis."""
-
     if dataframe.empty:
         st.info(
             "No hay datos disponibles para mostrar "

@@ -23,7 +23,6 @@ def mostrar_seccion_tsunamis(
     dataframe
 ) -> None:
     """Muestra la sección seleccionada del módulo de tsunamis."""
-
     if seccion == "Resumen":
         st.header("Resumen de tsunamis")
         st.caption(
@@ -42,7 +41,8 @@ def mostrar_seccion_tsunamis(
     elif seccion == "Estadísticas":
         st.header("Análisis estadístico")
         st.caption(
-            "Distribución de los eventos según sus causas y alturas máximas de ola."
+            "Distribución de los eventos según sus causas "
+            "y alturas máximas de ola."
         )
         mostrar_distribucion_causas(dataframe)
         mostrar_distribucion_alturas(dataframe)
@@ -57,14 +57,14 @@ def mostrar_seccion_tsunamis(
     elif seccion == "Calidad de datos":
         st.header("Calidad de datos")
         st.caption(
-            "Controles de integridad y consistencia de los registros seleccionados."
+            "Controles de integridad y consistencia "
+            "de los registros seleccionados."
         )
         mostrar_calidad_tsunamis(dataframe)
 
 
 def mostrar_pagina_tsunamis() -> None:
     """Carga los datos y muestra la página de tsunamis."""
-
     st.title("🌊 Tsunamis")
 
     try:

@@ -13,7 +13,6 @@ URL_API = (
 
 def consultar_eventos() -> pd.DataFrame:
     """Descarga todos los eventos de tsunamis desde 1950."""
-
     registros = []
     pagina = 1
     total_paginas = 1
@@ -46,7 +45,6 @@ def consultar_eventos() -> pd.DataFrame:
 
 def auditar_catalogo() -> None:
     """Muestra información general sobre el catálogo."""
-
     dataframe = consultar_eventos()
 
     print("\nRESUMEN DEL CATÁLOGO")
@@ -83,7 +81,6 @@ def auditar_catalogo() -> None:
     print("\nPRIMEROS REGISTROS")
     print("------------------")
     print(dataframe.head().to_string())
-
 
     print("\nVERIFICACIONES DE CALIDAD")
     print("-------------------------")
@@ -156,6 +153,7 @@ def auditar_catalogo() -> None:
         "Sin coordenadas válidas:",
         len(eventos_validos) - len(coordenadas_validas_eventos)
     )
+
 
 if __name__ == "__main__":
     auditar_catalogo()

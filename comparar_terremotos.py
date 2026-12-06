@@ -1,3 +1,4 @@
+"""Compara terremotos NOAA y USGS y los relaciona con tsunamis."""
 
 import json
 import requests

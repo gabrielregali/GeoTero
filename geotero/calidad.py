@@ -9,7 +9,6 @@ from geotero.analisis_calidad import analizar_calidad
 
 def mostrar_calidad(dataframe: pd.DataFrame) -> None:
     """Analiza y muestra la calidad de los registros seleccionados."""
-
     st.subheader("Control de calidad de datos")
 
     if dataframe.empty:

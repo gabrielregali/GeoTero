@@ -10,7 +10,6 @@ def mostrar_mapa_erupciones(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra los volcanes y la cantidad de erupciones registradas."""
-
     if dataframe.empty:
         st.warning("No hay erupciones para mostrar en el mapa.")
         return
@@ -85,4 +84,3 @@ def mostrar_mapa_erupciones(
         "Las coordenadas corresponden a la ubicación del volcán "
         "informada por el Smithsonian."
     )
-

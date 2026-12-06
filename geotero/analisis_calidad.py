@@ -6,7 +6,6 @@ import pandas as pd
 
 def analizar_calidad(dataframe: pd.DataFrame) -> pd.DataFrame:
     """Detecta observaciones de calidad en los registros sísmicos."""
-
     observaciones = {
         "Identificadores faltantes": dataframe["id"].isna(),
 

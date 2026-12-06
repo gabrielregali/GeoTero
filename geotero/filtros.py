@@ -7,7 +7,6 @@ import streamlit as st
 
 def aplicar_filtros(dataframe: pd.DataFrame) -> pd.DataFrame:
     """Permite seleccionar período, magnitud y profundidad."""
-
     st.sidebar.header("Filtros")
 
     anio_minimo = int(dataframe["anio"].min())

@@ -9,7 +9,6 @@ def mostrar_registros_integracion(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra, ordena y permite descargar las relaciones."""
-
     st.subheader("Explorador de relaciones")
 
     if dataframe.empty:

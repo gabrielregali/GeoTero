@@ -9,7 +9,6 @@ def aplicar_filtros_integracion(
     dataframe: pd.DataFrame
 ) -> pd.DataFrame:
     """Permite filtrar las relaciones entre terremotos y tsunamis."""
-
     st.sidebar.header("Filtros")
 
     if dataframe.empty:

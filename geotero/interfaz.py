@@ -6,7 +6,6 @@ import streamlit as st
 
 def mostrar_encabezado() -> None:
     """Muestra la cabecera principal de GeoTero."""
-
     with st.container(border=True):
 
         st.title("🌎 GeoTero")

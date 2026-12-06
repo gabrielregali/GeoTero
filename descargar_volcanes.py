@@ -56,6 +56,7 @@ RUTA_DATOS_PROCESADOS = (
     RUTA_PROYECTO / "data" / "processed" / "volcanes_1950.csv"
 )
 
+
 def convertir_a_dataframe(datos: dict) -> pd.DataFrame:
     """
     Convierte los registros del Smithsonian en un DataFrame.
@@ -66,7 +67,6 @@ def convertir_a_dataframe(datos: dict) -> pd.DataFrame:
     Returns:
         DataFrame con las erupciones volcánicas.
     """
-
     registros = []
 
     eventos = datos["features"]
@@ -126,7 +126,6 @@ def guardar_datos_originales(datos: dict) -> None:
     Raises:
         RuntimeError: Si ocurre un problema al guardar el archivo.
     """
-
     try:
         # Crear la carpeta si todavía no existe.
         RUTA_DATOS_ORIGINALES.parent.mkdir(
@@ -166,7 +165,6 @@ def guardar_dataframe(dataframe: pd.DataFrame) -> None:
     Raises:
         RuntimeError: Si ocurre un problema al guardar el archivo.
     """
-
     try:
         # Crear la carpeta si todavía no existe.
         RUTA_DATOS_PROCESADOS.parent.mkdir(
@@ -199,7 +197,6 @@ def consultar_erupciones() -> dict:
     Raises:
         RuntimeError: Si ocurre un problema durante la consulta.
     """
-
     print("Consultando erupciones volcánicas en el Smithsonian...")
 
     try:
@@ -243,7 +240,6 @@ def consultar_erupciones() -> dict:
     print(f"Erupciones recibidas: {len(eventos)}")
 
     return datos
-
 
 
 if __name__ == "__main__":

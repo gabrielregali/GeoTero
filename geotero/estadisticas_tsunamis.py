@@ -26,7 +26,6 @@ def mostrar_distribucion_causas(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra la cantidad de tsunamis según su causa."""
-
     datos_causas = dataframe.dropna(
         subset=["causeCode"]
     ).copy()
@@ -74,7 +73,6 @@ def mostrar_distribucion_alturas(
     dataframe: pd.DataFrame
 ) -> None:
     """Muestra la distribución de las alturas máximas de ola."""
-
     datos_alturas = dataframe.dropna(
         subset=["maxWaterHeight"]
     )

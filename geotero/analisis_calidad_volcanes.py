@@ -8,7 +8,6 @@ def analizar_calidad_volcanes(
     dataframe: pd.DataFrame
 ) -> pd.DataFrame:
     """Detecta inconsistencias en los registros volcánicos."""
-
     observaciones = {
         "Identificadores de volcán faltantes": (
             dataframe["volcano_id"].isna()

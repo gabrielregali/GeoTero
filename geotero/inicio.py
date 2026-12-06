@@ -22,7 +22,6 @@ RUTA_TERO = (
 
 def mostrar_inicio() -> None:
     """Muestra la presentación general de GeoTero."""
-
     columna1, columna2 = st.columns([1, 5])
 
     with columna1:

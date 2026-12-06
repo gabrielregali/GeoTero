@@ -7,7 +7,6 @@ import streamlit as st
 
 def mostrar_tabla(dataframe: pd.DataFrame) -> None:
     """Muestra, ordena y permite descargar registros de terremotos."""
-
     st.subheader("Explorador de terremotos")
 
     if dataframe.empty:
