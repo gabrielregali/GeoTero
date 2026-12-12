@@ -45,7 +45,7 @@ COLUMNAS_VOLCANES = [
 ]
 
 # Directorio principal del proyecto.
-RUTA_PROYECTO = Path(__file__).resolve().parent
+RUTA_PROYECTO = Path(__file__).resolve().parent.parent
 
 # Archivos originales y procesados.
 RUTA_DATOS_ORIGINALES = (

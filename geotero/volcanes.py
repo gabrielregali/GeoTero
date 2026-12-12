@@ -16,6 +16,7 @@ RUTA_HISTORICO = (
 )
 
 
+@st.cache_data
 def cargar_volcanes() -> pd.DataFrame:
     """
     Carga el histórico de erupciones volcánicas.

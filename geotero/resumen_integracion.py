@@ -23,6 +23,13 @@ def mostrar_indicadores_integracion(
 
     distancia_promedio = dataframe["distancia_km"].mean()
 
+    if pd.isna(distancia_promedio):
+        distancia_promedio_texto = "Sin datos"
+    else:
+        distancia_promedio_texto = (
+            f"{distancia_promedio:.2f} km"
+        )
+
     columna1, columna2, columna3, columna4 = st.columns(4)
 
     columna1.metric(
@@ -42,11 +49,7 @@ def mostrar_indicadores_integracion(
 
     columna4.metric(
         "Distancia media NOAA-USGS",
-        (
-            "Sin datos"
-            if pd.isna(distancia_promedio)
-            else f"{distancia_promedio:.2f} km"
-        )
+        distancia_promedio_texto
     )
 
     st.caption(

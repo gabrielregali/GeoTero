@@ -58,17 +58,20 @@ def aplicar_filtros_volcanes(
             | dataframe["vei"].isna()
         )
 
-    # Aplicar todos los filtros.
+    # Aplicar los filtros de período histórico y VEI.
     dataframe_filtrado = dataframe[
         (dataframe["start_year"] >= rango_anios[0])
         & (dataframe["start_year"] <= rango_anios[1])
         & filtro_vei
-        & (
-            dataframe["volcano_name"].isin(volcanes_seleccionados)
-            if volcanes_seleccionados
-            else True
-        )
     ]
+
+    # Aplicar el filtro por nombre si se seleccionaron volcanes.
+    if volcanes_seleccionados:
+        dataframe_filtrado = dataframe_filtrado[
+            dataframe_filtrado["volcano_name"].isin(
+                volcanes_seleccionados
+            )
+        ]
 
     st.sidebar.divider()
 

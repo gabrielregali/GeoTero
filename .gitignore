@@ -2,6 +2,9 @@
 __pycache__/
 *.py[cod]
 
+# Copias de seguridad temporales
+*.bak
+
 # Entornos virtuales
 .venv/
 venv/

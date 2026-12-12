@@ -34,7 +34,7 @@ COLUMNAS_TSUNAMIS = [
 ]
 
 # Ubicación de los archivos del proyecto.
-RUTA_PROYECTO = Path(__file__).resolve().parent
+RUTA_PROYECTO = Path(__file__).resolve().parent.parent
 
 RUTA_JSON = (
     RUTA_PROYECTO

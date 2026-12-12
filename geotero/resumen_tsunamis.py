@@ -21,6 +21,11 @@ def mostrar_indicadores_tsunamis(
 
     altura_maxima = dataframe["maxWaterHeight"].max()
 
+    if pd.isna(altura_maxima):
+        altura_maxima_texto = "Sin datos"
+    else:
+        altura_maxima_texto = f"{altura_maxima:,.1f} m"
+
     anio_minimo = dataframe["year"].min()
     anio_maximo = dataframe["year"].max()
 
@@ -38,11 +43,7 @@ def mostrar_indicadores_tsunamis(
 
     columna3.metric(
         "Altura máxima de ola",
-        (
-            "Sin datos"
-            if pd.isna(altura_maxima)
-            else f"{altura_maxima:,.1f} m"
-        )
+        altura_maxima_texto
     )
 
     columna4.metric(

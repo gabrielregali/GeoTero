@@ -4,7 +4,6 @@
 import pandas as pd
 import streamlit as st
 
-
 # Traducción de los códigos de causas de NOAA.
 CAUSAS_TSUNAMIS = {
     0: "Desconocida",
@@ -55,11 +54,12 @@ def aplicar_filtros_tsunamis(
         dataframe["causeCode"].dropna().unique().tolist()
     )
 
-    causas_disponibles = {
-        CAUSAS_TSUNAMIS[codigo]: codigo
-        for codigo in codigos_causa
-        if codigo in CAUSAS_TSUNAMIS
-    }
+    causas_disponibles = {}
+
+    for codigo in codigos_causa:
+        if codigo in CAUSAS_TSUNAMIS:
+            causa = CAUSAS_TSUNAMIS[codigo]
+            causas_disponibles[causa] = codigo
 
     causas_seleccionadas = st.sidebar.multiselect(
         "Causa del tsunami",
@@ -68,10 +68,11 @@ def aplicar_filtros_tsunamis(
         placeholder="Todas las causas"
     )
 
-    codigos_seleccionados = [
-        causas_disponibles[causa]
-        for causa in causas_seleccionadas
-    ]
+    codigos_seleccionados = []
+
+    for causa in causas_seleccionadas:
+        codigo = causas_disponibles[causa]
+        codigos_seleccionados.append(codigo)
 
     # Selección del rango de altura de ola.
     alturas_validas = dataframe["maxWaterHeight"].dropna()
@@ -117,22 +118,28 @@ def aplicar_filtros_tsunamis(
             index=dataframe.index
         )
 
-    # Aplicar todos los filtros.
+    # Aplicar el filtro por período histórico y altura.
     dataframe_filtrado = dataframe[
         (dataframe["year"] >= rango_anios[0])
         & (dataframe["year"] <= rango_anios[1])
-        & (
-            dataframe["country"].isin(paises_seleccionados)
-            if paises_seleccionados
-            else True
-        )
-        & (
-            dataframe["causeCode"].isin(codigos_seleccionados)
-            if codigos_seleccionados
-            else True
-        )
         & filtro_altura
     ]
+
+    # Aplicar el filtro por país si se seleccionaron países.
+    if paises_seleccionados:
+        dataframe_filtrado = dataframe_filtrado[
+            dataframe_filtrado["country"].isin(
+                paises_seleccionados
+            )
+        ]
+
+    # Aplicar el filtro por causa si se seleccionaron causas.
+    if codigos_seleccionados:
+        dataframe_filtrado = dataframe_filtrado[
+            dataframe_filtrado["causeCode"].isin(
+                codigos_seleccionados
+            )
+        ]
 
     st.sidebar.divider()
 

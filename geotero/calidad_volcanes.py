@@ -4,9 +4,7 @@
 import pandas as pd
 import streamlit as st
 
-from geotero.analisis_calidad_volcanes import (
-    analizar_calidad_volcanes
-)
+from geotero.analisis_calidad_volcanes import analizar_calidad_volcanes
 
 
 def mostrar_calidad_volcanes(
@@ -87,12 +85,16 @@ def mostrar_calidad_volcanes(
         )
     }
 
+    campos_faltantes = []
+    cantidades_faltantes = []
+
+    for nombre, mascara in datos_faltantes.items():
+        campos_faltantes.append(nombre)
+        cantidades_faltantes.append(mascara.sum())
+
     resumen_faltantes = pd.DataFrame({
-        "Campo": list(datos_faltantes.keys()),
-        "Registros faltantes": [
-            mascara.sum()
-            for mascara in datos_faltantes.values()
-        ]
+        "Campo": campos_faltantes,
+        "Registros faltantes": cantidades_faltantes
     })
 
     st.dataframe(

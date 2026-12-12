@@ -4,34 +4,23 @@
 
 GeoTero es una aplicación desarrollada en Python que permite consultar, visualizar y analizar información histórica sobre fenómenos naturales a escala global.
 
-Integra fuentes de datos científicas oficiales para explorar terremotos, erupciones volcánicas y tsunamis, identificar patrones y analizar relaciones entre distintos fenómenos mediante herramientas geográficas, estadísticas e históricas.
+Integra fuentes de datos científicos oficiales para explorar terremotos, erupciones volcánicas y tsunamis, identificar patrones y analizar relaciones entre distintos fenómenos.
 
 ## Aplicación
 
-GeoTero reúne cuatro módulos de exploración:
-
-- Terremotos.
-- Erupciones volcánicas.
-- Tsunamis.
-- Integración de terremotos y tsunamis.
-
-**Aplicación web:** [GeoTero en Streamlit Cloud](https://geotero.streamlit.app/)
-
-### Inicio
-
-![Página de inicio de GeoTero](docs/capturas/inicio.png)
+La aplicación permite explorar los datos mediante mapas interactivos, indicadores, estadísticas, filtros y registros detallados.
 
 ## Funcionalidades
 
 ### Terremotos
 
-- Consulta del catálogo sísmico del Servicio Geológico de Estados Unidos (USGS).
-- Catálogo histórico desde 1950, con magnitudes iguales o superiores a 5.
-- Visualización geográfica de epicentros mediante mapas interactivos.
-- Filtros por período, magnitud y profundidad.
-- Estadísticas y gráficos históricos.
-- Exploración y descarga de registros individuales.
-- Análisis de calidad de los datos.
+Utiliza información del **United States Geological Survey (USGS)** para explorar eventos sísmicos registrados a escala mundial.
+
+- Visualización geográfica de terremotos.
+- Consulta de registros y características de los eventos.
+- Filtros por período, magnitud, profundidad y ubicación.
+- Análisis estadístico y evolución temporal.
+- Evaluación de la calidad de los datos.
 
 ![Mapa de terremotos](docs/capturas/mapa_terremotos.png)
 
@@ -41,28 +30,29 @@ GeoTero reúne cuatro módulos de exploración:
 
 ![Calidad de datos de terremotos](docs/capturas/calidad_terremotos.png)
 
-### Erupciones volcánicas
+### Volcanes
 
-- Consulta del catálogo histórico del Smithsonian Global Volcanism Program.
-- Exploración de erupciones volcánicas registradas desde 1950.
-- Visualización geográfica de volcanes y su actividad eruptiva.
-- Filtros por período, índice de explosividad volcánica (VEI) y volcán.
-- Estadísticas sobre explosividad y actividad volcánica.
-- Exploración y descarga de registros individuales.
-- Análisis de calidad de los datos.
+Utiliza información del **Smithsonian Global Volcanism Program** para explorar erupciones volcánicas registradas desde 1950.
+
+- Distribución geográfica de los volcanes.
+- Consulta de erupciones y características de los eventos.
+- Filtros por período, ubicación y otros atributos disponibles.
+- Análisis estadístico de la actividad volcánica.
+- Evaluación de la calidad de los datos.
 
 ![Mapa de volcanes](docs/capturas/mapa_volcanes.png)
 
 ### Tsunamis
 
-- Consulta del catálogo histórico de tsunamis de la Administración Nacional Oceánica y Atmosférica de Estados Unidos (NOAA).
-- Registros históricos desde 1950.
-- Selección de eventos según los códigos de validez 3 y 4 de NOAA.
-- Visualización geográfica de los eventos y sus causas.
-- Filtros por período, país, causa y altura máxima de ola.
-- Estadísticas sobre causas y distribución de alturas.
-- Exploración y descarga de registros individuales.
-- Análisis de calidad de los datos.
+Utiliza información de la base histórica **NOAA Historical Tsunami Database (HazEL)** para explorar eventos de tsunami registrados desde 1950.
+
+- Visualización geográfica de los eventos.
+- Consulta de registros y características de los tsunamis.
+- Filtros y análisis estadístico.
+- Exploración de variables relacionadas con las causas, la altura del agua y los efectos registrados.
+- Evaluación de la calidad de los datos.
+
+Para los análisis que requieren una selección de eventos con mayor respaldo documental, se utilizan los códigos de validez 3 y 4 de NOAA.
 
 ![Mapa de tsunamis](docs/capturas/mapa_tsunamis.png)
 
@@ -70,100 +60,151 @@ GeoTero reúne cuatro módulos de exploración:
 
 ### Integración de terremotos y tsunamis
 
-Este módulo permite explorar correspondencias entre eventos del catálogo de tsunamis de NOAA y terremotos registrados por USGS.
+Este módulo relaciona información de dos fuentes independientes: los registros de terremotos del USGS y las referencias sísmicas incluidas en el catálogo de tsunamis de NOAA.
 
-La integración utiliza las referencias de terremotos informadas por NOAA y busca correspondencias en el catálogo sísmico de USGS.
+El objetivo es identificar correspondencias entre eventos y construir un conjunto de datos integrado que permita explorar ambas fuentes en conjunto.
 
-Para identificar candidatos se consideran simultáneamente los siguientes criterios:
+Para establecer las correspondencias se aplican los siguientes criterios:
 
-- Diferencia temporal de hasta una hora.
-- Distancia de hasta 100 km entre las ubicaciones de referencia NOAA y USGS.
-- Diferencia de magnitud de hasta un punto.
+- **Diferencia temporal:** hasta una hora entre los registros.
+- **Distancia geográfica:** hasta 100 km entre las ubicaciones de referencia NOAA y USGS.
+- **Diferencia de magnitud:** hasta una unidad.
+- **Desempate:** cuando existen varios candidatos, se prioriza la menor diferencia temporal y, en segundo lugar, la menor distancia.
 
-Cuando existen varios candidatos posibles, se selecciona el que presenta la menor diferencia temporal y, como segundo criterio, la menor distancia geográfica.
+El catálogo obtenido contiene **740 correspondencias**: 662 identificadas con un único candidato y 78 con múltiples candidatos.
 
-El catálogo integrado contiene 740 correspondencias identificadas. De ellas, 662 tienen un único candidato y 78 presentan candidatos múltiples que requieren revisión.
+El módulo permite consultar los resultados mediante cinco secciones:
 
-El módulo incluye cinco secciones:
+- Resumen de las relaciones identificadas.
+- Mapa geográfico de los eventos relacionados.
+- Estadísticas y análisis de las correspondencias.
+- Registros detallados.
+- Evaluación de la calidad de la integración.
 
-- **Resumen:** indicadores generales y evolución histórica de las relaciones.
-- **Mapa:** visualización geográfica de los terremotos y tsunamis relacionados.
-- **Estadísticas:** distribución de magnitudes, distancias y cantidad de candidatos.
-- **Registros:** exploración y descarga de las correspondencias individuales.
-- **Calidad de datos:** controles de integridad, consistencia y detección de casos que requieren revisión.
+![Evolución de la integración](docs/capturas/evolucion_integracion.png)
 
-![Evolución histórica de las relaciones entre terremotos y tsunamis](docs/capturas/evolucion_integracion.png)
+![Mapa de integración](docs/capturas/mapa_integracion.png)
 
-![Mapa de relaciones entre terremotos y tsunamis](docs/capturas/mapa_integracion.png)
+## Generación del catálogo de integración
 
-### Generación del catálogo de integración
+El catálogo de relaciones entre terremotos y tsunamis se genera mediante un script auxiliar ubicado en `scripts/`.
 
-El archivo `comparar_terremotos.py` permite reproducir el proceso de identificación de correspondencias entre terremotos y tsunamis.
+Desde la carpeta principal del proyecto y con el entorno virtual activado, ejecutar:
 
-Para ejecutarlo se necesitan los históricos consolidados de terremotos de USGS y tsunamis de NOAA. El proceso consulta además el catálogo de terremotos de NOAA y genera el archivo `data/processed/relaciones_terremotos_tsunamis.csv`, utilizado por el módulo de integración.
-
-Ejecutar desde la carpeta principal del proyecto:
-
-```bash
-python comparar_terremotos.py
+```powershell
+python -m scripts.comparar_terremotos
 ```
 
-El proceso requiere conexión a Internet para consultar los datos de NOAA.
+El proceso consulta y compara las referencias disponibles, aplica los criterios de correspondencia y genera el archivo:
 
+`data/processed/relaciones_terremotos_tsunamis.csv`
+
+La aplicación utiliza este catálogo procesado para mostrar los resultados del módulo de integración.
+
+## Estructura del proyecto
+
+```text
+GeoTero/
+├── app.py
+├── geotero/
+│   ├── Módulos principales de cada fenómeno natural
+│   ├── Módulo de integración de terremotos y tsunamis
+│   ├── Componentes de visualización, navegación y presentación
+│   ├── Funcionalidades de filtrado, estadísticas y registros
+│   └── Análisis y controles de calidad de datos
+├── scripts/
+│   └── Herramientas auxiliares para descarga,
+│       actualización, comparación y verificación de datos
+├── tests/
+│   └── Pruebas automatizadas de los módulos principales
+├── data/
+│   ├── raw/
+│   └── processed/
+├── assets/
+├── docs/
+│   └── capturas/
+├── .streamlit/
+├── requirements.txt
+└── README.md
+```
+
+### Organización del proyecto
+
+- **`app.py`:** punto de entrada de la aplicación Streamlit.
+- **`geotero/`:** contiene la lógica de la aplicación, organizada en módulos para el análisis de los fenómenos, la integración de datos y los componentes de presentación.
+- **`scripts/`:** reúne herramientas auxiliares para obtener, actualizar, comparar y verificar los datos.
+- **`tests/`:** contiene las pruebas automatizadas.
+- **`data/`:** almacena los datos originales y los conjuntos procesados utilizados por la aplicación.
+- **`assets/`:** contiene los recursos gráficos.
+- **`docs/`:** reúne las capturas de pantalla y documentación visual del proyecto.
+- **`.streamlit/`:** contiene la configuración visual de la aplicación.
 
 ## Tecnologías utilizadas
 
-- **Python:** lenguaje de programación.
-- **Streamlit:** desarrollo de la interfaz web interactiva.
-- **Pandas:** procesamiento y análisis de datos.
-- **Plotly:** visualizaciones, gráficos y mapas interactivos.
-- **Requests:** consultas a servicios web y APIs.
-- **Unittest:** pruebas automatizadas.
+- **Python 3.14.2:** lenguaje de programación utilizado para desarrollar la aplicación.
+- **Streamlit 1.67.0:** construcción de la interfaz web interactiva.
+- **Pandas 3.1.1:** carga, manipulación, filtrado y análisis de datos.
+- **Plotly 7.2.0:** generación de gráficos y visualizaciones interactivas.
+- **Requests 2.34.2:** comunicación con servicios y fuentes de datos mediante solicitudes HTTP.
+- **Unittest:** desarrollo y ejecución de pruebas automatizadas.
+- **Git y GitHub:** control de versiones y almacenamiento del código fuente.
+
+Las dependencias del proyecto se encuentran declaradas en `requirements.txt`.
 
 ## Fuentes de datos
 
-GeoTero utiliza las siguientes fuentes científicas oficiales:
-
-- [USGS - Earthquake Hazards Program](https://earthquake.usgs.gov/)
-- [USGS - Earthquake Catalog API](https://earthquake.usgs.gov/fdsnws/event/1/)
-- [Smithsonian - Global Volcanism Program](https://volcano.si.edu/)
-- [NOAA - Historical Tsunami Database (HazEL)](https://www.ngdc.noaa.gov/hazel/hazard-service/api/v1/tsunamis/events)
+GeoTero utiliza información proveniente de las siguientes fuentes científicas:
+- **USGS – United States Geological Survey:** catálogo de terremotos.
+  https://earthquake.usgs.gov/
+- **Smithsonian Global Volcanism Program:** información histórica sobre volcanes y erupciones.
+  https://volcano.si.edu/
+- **NOAA – National Oceanic and Atmospheric Administration:** base histórica de tsunamis.
+  https://www.ngdc.noaa.gov/hazel/
 
 ## Alcance y limitaciones
 
-- GeoTero trabaja con catálogos históricos de fenómenos naturales. No realiza predicciones ni emite alertas en tiempo real.
-- La disponibilidad y precisión de la información dependen de los registros publicados por cada organismo científico.
-- Los catálogos pueden contener datos incompletos, especialmente en eventos históricos.
+GeoTero es una herramienta de consulta y análisis de información histórica. No constituye un sistema de predicción de fenómenos naturales ni emite alertas en tiempo real.
+
+Es importante considerar las siguientes limitaciones:
+
+- Los catálogos utilizados pueden contener registros incompletos, valores faltantes o diferencias en sus criterios de recopilación.
 - Los mapas representan únicamente los registros que cuentan con coordenadas geográficas válidas.
-- En el módulo de tsunamis se seleccionan los eventos con códigos de validez NOAA 3 y 4. Los registros restantes no forman parte del conjunto filtrado utilizado para su exploración.
-- En la integración, las correspondencias se establecen mediante criterios temporales y geográficos. Estas coincidencias no demuestran por sí solas una relación causal.
-- La distancia utilizada para identificar candidatos corresponde a la separación entre las ubicaciones de referencia NOAA y USGS. No representa la distancia entre los puntos del mapa de tsunami y terremoto.
-- Las coordenadas de los tsunamis informadas por NOAA no necesariamente representan el punto de generación ni la zona de inundación.
-- Los círculos del mapa de integración son elementos visuales que contienen ambas ubicaciones con un margen adicional. No representan áreas de impacto ni de propagación.
-- Los candidatos múltiples indican que más de un terremoto USGS cumple los criterios de búsqueda y requieren revisión.
-- Los filtros permiten explorar los registros disponibles, pero no modifican los datos originales.
+- Para determinados análisis de tsunamis se seleccionan los eventos con códigos de validez NOAA 3 y 4.
+- Las correspondencias identificadas entre terremotos y tsunamis representan relaciones construidas a partir de criterios temporales, geográficos y de magnitud. No demuestran por sí mismas una relación causal.
+- La distancia utilizada en la integración se calcula entre las ubicaciones de referencia de los registros NOAA y USGS. No representa necesariamente la distancia entre el epicentro real y el punto de generación del tsunami.
+- Las coordenadas de los registros de tsunamis no representan necesariamente el punto exacto de generación del fenómeno ni los límites de una zona inundada.
+- Los círculos y elementos gráficos utilizados en los mapas son recursos de visualización y no representan áreas de impacto, propagación o inundación.
+- Los casos con múltiples candidatos requieren considerar las limitaciones de los criterios de correspondencia utilizados.
+- Los filtros aplicados durante la exploración no modifican los archivos originales.
+
+Los resultados deben interpretarse teniendo en cuenta el origen, la cobertura y las características de cada fuente de información.
 
 ## Instalación y ejecución
 
-### Requisitos
+### Requisitos previos
 
-- Python 3.
-- Git.
+- Python 3.14.2.
+- Git (opcional, para clonar el repositorio).
 
-### Clonar el repositorio
+### 1. Clonar el repositorio
 
-```bash
+```powershell
 git clone https://github.com/gabrielregali/GeoTero.git
+```
+
+Ingresar a la carpeta del proyecto:
+
+```powershell
 cd GeoTero
 ```
 
-### Crear un entorno virtual
+### 2. Crear un entorno virtual
 
-```bash
+```powershell
 python -m venv .venv
 ```
 
-### Activar el entorno virtual
+### 3. Activar el entorno virtual
 
 En Windows PowerShell:
 
@@ -171,38 +212,57 @@ En Windows PowerShell:
 .venv\Scripts\Activate.ps1
 ```
 
-### Instalar las dependencias
+### 4. Instalar las dependencias
 
-```bash
+```powershell
 pip install -r requirements.txt
 ```
 
-### Ejecutar la aplicación
+### 5. Ejecutar la aplicación
 
-```bash
+```powershell
 streamlit run app.py
 ```
 
-La aplicación se abrirá en el navegador.
+Streamlit iniciará la aplicación y permitirá acceder a ella desde el navegador.
 
-## Pruebas
+## Pruebas automatizadas
 
-GeoTero incorpora pruebas automatizadas desarrolladas con el módulo `unittest` de Python.
+El proyecto incorpora pruebas desarrolladas con el módulo `unittest` de Python.
 
-Para ejecutar la suite completa:
+Se encuentran organizadas en la carpeta `tests/` y contemplan los principales módulos de la aplicación:
 
-```bash
+- Calidad de datos.
+- Integración de terremotos y tsunamis.
+- Terremotos.
+- Tsunamis.
+- Volcanes.
+
+Para ejecutar todas las pruebas desde la carpeta principal del proyecto:
+
+```powershell
 python -m unittest discover -s tests -v
 ```
 
-La suite incluye 58 pruebas que verifican el funcionamiento de los distintos componentes y los controles de calidad de los datos y las relaciones integradas.
+En la última ejecución de verificación se obtuvieron **58 pruebas aprobadas**.
+
+## Estilo y documentación del código
+
+Durante el desarrollo se realizaron controles de estilo y documentación para favorecer la legibilidad y el mantenimiento del código.
+
+Se utilizaron las siguientes herramientas:
+
+- **pycodestyle:** verificación de convenciones de estilo PEP 8.
+- **pydocstyle:** revisión de docstrings según las convenciones PEP 257.
 
 ## Estado del proyecto
 
-GeoTero integra cuatro módulos de exploración y análisis de fenómenos naturales: terremotos, erupciones volcánicas, tsunamis e integración de terremotos y tsunamis.
+GeoTero integra cuatro módulos de consulta y análisis de fenómenos naturales, incorpora herramientas de procesamiento de datos, visualizaciones interactivas y pruebas automatizadas.
 
-El proyecto combina procesamiento de datos, visualizaciones interactivas, análisis estadístico y controles de calidad, utilizando catálogos científicos oficiales.
+El proyecto se desarrolló como trabajo académico y representa una aplicación práctica de programación modular, manipulación de datos, visualización y análisis de información proveniente de fuentes científicas.
 
 ---
 
-Proyecto académico desarrollado para la asignatura Programación 1 de la Tecnicatura Superior en Ciencia de Datos e Inteligencia Artificial del ISTEA.
+## Contexto académico
+
+Proyecto académico desarrollado para la asignatura **Programación 1** de la **Tecnicatura Superior en Ciencia de Datos e Inteligencia Artificial del ISTEA**.
