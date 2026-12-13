@@ -4,6 +4,7 @@
 from pathlib import Path
 
 import pandas as pd
+import streamlit as st
 
 
 # Ubicación del histórico procesado.
@@ -15,6 +16,7 @@ RUTA_HISTORICO = (
 )
 
 
+@st.cache_data
 def cargar_tsunamis() -> pd.DataFrame:
     """Carga el histórico de tsunamis.
 

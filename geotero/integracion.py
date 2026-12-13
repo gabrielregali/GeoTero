@@ -4,6 +4,7 @@
 from pathlib import Path
 
 import pandas as pd
+import streamlit as st
 
 
 # Ubicación del catálogo integrado.
@@ -15,6 +16,7 @@ RUTA_HISTORICO = (
 )
 
 
+@st.cache_data
 def cargar_integracion() -> pd.DataFrame:
     """Carga el catálogo de relaciones entre terremotos y tsunamis.
 
