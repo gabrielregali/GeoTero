@@ -10,6 +10,10 @@ Integra fuentes de datos científicos oficiales para explorar terremotos, erupci
 
 La aplicación permite explorar los datos mediante mapas interactivos, indicadores, estadísticas, filtros y registros detallados.
 
+![Pantalla de inicio de GeoTero](docs/capturas/inicio.png)
+
+**Acceder a la aplicación:** [GeoTero – Streamlit](https://geotero.streamlit.app/)
+
 ## Funcionalidades
 
 ### Terremotos
